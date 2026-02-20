@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ערב מגמות - קריית חינוך בן גוריון</title>
+    <style>
+        :root {
+            --primary: #1a4a7c;
+            --accent: #3498db;
+            --bg: #f0f2f5;
+            --text: #2c3e50;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--white);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .school-name { font-weight: bold; font-size: 1.2em; color: var(--primary); margin-top: 5px; }
+        .container { padding: 15px; max-width: 800px; margin: auto; }
+        
+        .tabs {
+            display: flex;
+            background: #e0e0e0;
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            background: none;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* Schedule Styles */
+        .schedule-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-right: 5px solid var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .time { font-weight: bold; color: var(--primary); width: 100px; flex-shrink: 0; }
+        
+        /* Magamot Styles */
+        .magama-card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #ddd;
+        }
+        .card-header {
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .location {
+            background: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+        .card-body { padding: 15px; }
+        .details { display: none; padding-top: 15px; border-top: 1px dashed #ccc; margin-top: 10px; }
+        .toggle-btn {
+            width: 100%;
+            padding: 10px;
+            background: none;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .rounds { font-size: 0.8em; color: #666; margin-bottom: 10px; }
+        .tag { background: #eee; padding: 2px 7px; border-radius: 5px; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="school-name">קריית חינוך ע"ש דוד בן גוריון</div>
+    <div style="font-size: 0.9em;">בוחרים מגמה - ערב חשיפה לשכבה ט'</div>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('schedule', this)">לו"ז הערב</button>
+        <button class="tab-btn" onclick="openTab('catalog', this)">כל המגמות</button>
+    </div>
+
+    <div id="schedule" class="section active">
+        <div class="schedule-item">
+            <div class="time">18:30</div>
+            <div>חשיפה לתוכניות מצוינות - תפוח פיס</div>
+        </div>
+        <div class="schedule-item">
+            <div class="time">19:00</div>
+            <div>מפגש כללי הורים וילדים - אולם ספורט גדול</div>
+        </div>
+        <div class="schedule-item">
+            <div class="time">19:40-20:00</div>
+            <div>סבב מגמות 1 - בחדרי המגמות</div>
+        </div>
+        <div class="schedule-item">
+            <div class="time">20:10-20:30</div>
+            <div>סבב מגמות 2 - בחדרי המגמות</div>
+        </div>
+        <div class="schedule-item">
+            <div class="time">20:40-21:00</div>
+            <div>סבב מגמות 3 - בחדרי המגמות</div>
+        </div>
+    </div>
+
+    <div id="catalog" class="section">
+        
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>חינוך גופני (חנ"ג)</strong>
+                <span class="location">בניין ט' - חדר ט2</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1, 2, 3</div>
+                <p>שילוב לימודים עיוניים (אנטומיה, פיזיולוגיה) עם פעילות מעשית וכושר גופני.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    <strong>דרישות קבלה:</strong> ציון 90 בחנ"ג, 70 במדעים, מבדקי כושר וראיון אישי.<br>
+                    <strong>מה עוד עושים?</strong> קורס עזרה ראשונה, סיורים וימי שיא.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>הנדסת תוכנה / מדעי המחשב</strong>
+                <span class="location">תפוח 3</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1, 2, 3</div>
+                <p>לימוד תכנות ב-Python ו-Java, פיתוח אפליקציות וחשיבה לוגית ברמה גבוהה.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    <strong>דרישות קבלה:</strong> להנדסת תוכנה: 80+ בהקבצה א' במתמטיקה ומבדק לוגי. למדמ"ח: 70+ בהקבצה א'.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>ביוטכנולוגיה</strong>
+                <span class="location">תפוח 8</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1, 2, 3</div>
+                <p>מדע מתקדם המשלב הנדסה גנטית, רפואה ותעשייה. דגש על עבודה במעבדות.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    <strong>דרישות קבלה:</strong> מתמטיקה ברמת 4-5 יח"ל בתיכון.<br>
+                    <strong>מה נלמד?</strong> תרביות תאים, מערכת החיסון וייצור תרופות.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>פיזיקה</strong>
+                <span class="location">אגס פיזיקה</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1, 2, 3</div>
+                <p>חשיפת חוקי היסוד של הטבע - מכניקה, חשמל ואופטיקה.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    <strong>דרישות קבלה:</strong> מתמטיקה ברמת 4-5 יח"ל בתיכון.<br>
+                    <strong>למה פיזיקה?</strong> מקצוע בסיס לכל מקצועות ההנדסה והטכנולוגיה.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>כימיה</strong>
+                <span class="location">תפוח 6</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1, 2, 3</div>
+                <p>חקר החומרים סביבנו, ניסויים במעבדה והבנת תהליכים בעולם המודרני.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    <strong>דרישות קבלה:</strong> מתמטיקה ברמת 4-5 יח"ל בתיכון.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>ביולוגיה</strong>
+                <span class="location">תפוח 7</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1, 2, 3</div>
+                <p>לימוד גוף האדם, עולם הצומח והחי, גנטיקה ואיכות הסביבה.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    <strong>דרישות קבלה:</strong> ראיון קבלה עם רכזת המגמה.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>מחול</strong>
+                <span class="location">אגס מחשבים/סטודיו</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1 בלבד</div>
+                <p>בלט קלאסי, מודרני, קומפוזיציה ותולדות המחול.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    <strong>דרישות קבלה:</strong> ראיון קבלה (למעט ממשיכות חטיבה).<br>
+                    <strong>בונוס:</strong> אפשרות ל-10 יחידות לימוד (רסיטל) בי"ב.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>אומנות</strong>
+                <span class="location">סטודיו אומנות</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1, 2</div>
+                <p>ביטוי אישי דרך ציור, פיסול, צילום ותולדות האמנות.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    מגמה המאפשרת פיתוח יצירתיות וסדנאות מעשיות בסטודיו.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>מוזיקה</strong>
+                <span class="location">חדר מוזיקה</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 1 בלבד</div>
+                <p>ביצוע מוזיקלי, תורת המוזיקה, נגינה בהרכבים ויצירה.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    <strong>דרישות קבלה:</strong> אודישן נגינה/שירה.
+                </div>
+            </div>
+        </div>
+
+        <div class="magama-card">
+            <div class="card-header">
+                <strong>תיאטרון</strong>
+                <span class="location">חדר תיאטרון</span>
+            </div>
+            <div class="card-body">
+                <div class="rounds">סבבים: 2 בלבד</div>
+                <p>משחק, בימוי, הפקה וניתוח מחזות. עבודה קבוצתית על הבמה.</p>
+                <button class="toggle-btn" onclick="toggleDetails(this)">מידע נוסף ודרישות</button>
+                <div class="details">
+                    מגמה חווייתית הכוללת צפייה בהצגות ופרויקט גמר מעשי.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function toggleDetails(btn) {
+        const details = btn.nextElementSibling;
+        if (details.style.display === "block") {
+            details.style.display = "none";
+            btn.innerText = "מידע נוסף ודרישות";
+        } else {
+            details.style.display = "block";
+            btn.innerText = "סגור מידע";
+        }
+    }
+</script>
+
+</body>
+</html>
